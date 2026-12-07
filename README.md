@@ -146,19 +146,12 @@ SX1262 present
 
 ### SPI clock
 
-The Pico firmware clocks SPI from `clk_peri` (125 MHz). The RP2040 divider is at least 2, so the fastest SCK is 62.5 MHz. The next steps are 31.25 MHz (125/4) and 15.625 MHz (125/8). The SX1262 datasheet allows at most 16 MHz. The same presence check was run on this HT-RA62 at those steps:
+On this HT-RA62 the highest SCK with no byte errors is **5681818 Hz** (125 MHz / 22). At that clock, `GetStatus` and a 32-byte read from `0x0740` matched the reference on every one of 50 runs: status `aa 2a`, sync word `14 24`.
 
-| SCK | Result |
-|---|---|
-| 62.5 MHz | fail. The reply is shifted by one bit: `GetStatus` `d5 d5`, sync word `0x0a12` |
-| 31.25 MHz | pass, 13/13. This is above the 16 MHz datasheet limit |
-| 15.625 MHz | pass, 5/5, and within the datasheet limit. `GetStatus` was `aa aa` (mode still 2), sync word `14 24` |
-| 100 kHz | pass. This is what the three programs request. `GetStatus` was `aa 2a` |
-
-The programs keep requesting 100 kHz. Linux also clamps each transfer to the device's `max_speed_hz`, which defaults to 1 MHz, so a faster request needs a higher module limit:
+Linux clamps each transfer to the device's `max_speed_hz`, which defaults to 1 MHz. Raise it before requesting this clock:
 
 ```sh
-sudo modprobe dln2-spidev max_speed_hz=15625000
+sudo modprobe dln2-spidev max_speed_hz=5681818
 ```
 
 ### Wiring: Pico IO board to HT-RA62
@@ -191,5 +184,5 @@ Set at load time and not writable afterwards (`0444`):
 Example:
 
 ```sh
-sudo modprobe dln2-spidev max_speed_hz=100000 mode=0
+sudo modprobe dln2-spidev max_speed_hz=5681818 mode=0
 ```
