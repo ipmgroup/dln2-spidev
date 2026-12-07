@@ -144,6 +144,23 @@ SX1262 present
 
 `0x00` or `0xFF` on every MISO byte means the chip did not answer: no power, RST held low, or MISO and MOSI swapped.
 
+### SPI clock
+
+The Pico firmware clocks SPI from `clk_peri` (125 MHz). The RP2040 divider is at least 2, so the fastest SCK is 62.5 MHz. The next steps are 31.25 MHz (125/4) and 15.625 MHz (125/8). The SX1262 datasheet allows at most 16 MHz. The same presence check was run on this HT-RA62 at those steps:
+
+| SCK | Result |
+|---|---|
+| 62.5 MHz | fail. The reply is shifted by one bit: `GetStatus` `d5 d5`, sync word `0x0a12` |
+| 31.25 MHz | pass, 13/13. This is above the 16 MHz datasheet limit |
+| 15.625 MHz | pass, 5/5, and within the datasheet limit. `GetStatus` was `aa aa` (mode still 2), sync word `14 24` |
+| 100 kHz | pass. This is what the three programs request. `GetStatus` was `aa 2a` |
+
+The programs keep requesting 100 kHz. Linux also clamps each transfer to the device's `max_speed_hz`, which defaults to 1 MHz, so a faster request needs a higher module limit:
+
+```sh
+sudo modprobe dln2-spidev max_speed_hz=15625000
+```
+
 ### Wiring: Pico IO board to HT-RA62
 
 The Pico is oriented with the USB connector at the top. The firmware SPI port is SPI0.
