@@ -1,0 +1,9 @@
+# Pico USB I/O board, OpenMoko id 1d50:6170. The in-tree dln2 driver only
+# matches Diolan a257:2013, so register this id and load the SPI stack.
+# dln2-spidev.conf pulls dln2-spidev in after spi-dln2.
+
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="1d50", ATTR{idProduct}=="6170", \
+    RUN+="/bin/sh -c 'modprobe -q dln2; echo 1d50 6170 > /sys/bus/usb/drivers/dln2/new_id 2>/dev/null || true; modprobe -q spi-dln2; modprobe -q gpio-dln2'"
+
+SUBSYSTEM=="spidev", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6170", GROUP="gpio", MODE="0660"
+SUBSYSTEM=="gpio", KERNEL=="gpiochip*", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6170", GROUP="gpio", MODE="0660"
