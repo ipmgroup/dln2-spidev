@@ -90,11 +90,18 @@ dmesg | grep dln2-spi
 
 Expect a `/dev/spidev0.0` node and the line `added spidev as spi0.0`. `/sys/bus/spi/devices/spi0.0/driver` should point at the `spidev` driver.
 
-The udev rule gives that `spidev` node and the board's gpiochip to the `gpio` group, mode `0660`. Create the group and add the user once, then log in again:
+The udev rule gives that `spidev` node and the board's gpiochip to the `plugdev` group, mode `0660`. On Debian and Ubuntu desktop users are already in `plugdev`; check with `id -nG`, otherwise add the user once and log in again:
 
 ```sh
-getent group gpio >/dev/null || sudo groupadd gpio
-sudo usermod -aG gpio "$USER"
+sudo usermod -aG plugdev "$USER"
+```
+
+`spidevN` and `gpiochipN` are numbered in plug-in order. The rule also creates links named by the board's USB serial number, which stay the same:
+
+```sh
+ls -l /dev/dln2/
+# spidev-E660583883589630 -> ../spidev0.0
+# gpiochip-E660583883589630 -> ../gpiochip3
 ```
 
 ## Remove
@@ -120,7 +127,7 @@ Three programs in `tests/sx1262` do the same check. Each resets the chip on GP20
 | `tests/sx1262/sx1262_status.py` | Python, the same ioctls |
 | `build/sx1262-rust/release/sx1262_status` | Rust `spidev` crate |
 
-The C and Rust tests are built by `cmake --build build`. Run them as a user in the `gpio` group (see above):
+The C and Rust tests are built by `cmake --build build`. Run them as a user in the `plugdev` group (see above):
 
 ```sh
 ./build/sx1262_status
