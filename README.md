@@ -11,14 +11,14 @@ Tested with a Raspberry Pi Pico running [pico-usb-io-board](https://github.com/n
 The headers must match the running kernel:
 
 ```sh
-sudo apt install build-essential cmake linux-headers-$(uname -r)
+sudo apt install build-essential cmake linux-headers-$(uname -r) python3 cargo
 ```
 
 `linux-headers-$(uname -r)` provides `/lib/modules/$(uname -r)/build`. CMake cannot find the kernel build tree without it.
 
 ## Build
 
-The build uses CMake and a separate directory. Binaries are not written into the repository root: `dln2-spidev.ko` is `build/module/dln2-spidev.ko`, and the test is `build/sx1262_status`. Configuring inside the source tree is rejected.
+The build uses CMake and a separate directory. Binaries are not written into the repository root: `dln2-spidev.ko` is `build/module/dln2-spidev.ko`, the C test is `build/sx1262_status`, and the Rust test is `build/sx1262-rust/release/sx1262_status`. Configuring inside the source tree is rejected. `cargo` is optional; without it CMake still builds the module and the C test.
 
 ```sh
 cmake -S . -B build
@@ -112,12 +112,20 @@ In `lsmod` the module name is `dln2_spidev` (the hyphen becomes an underscore). 
 
 ## HT-RA62 (SX1262) test
 
-The program is `tests/sx1262`. It resets the chip on GP20, then reads `GetStatus` and the sync word from `/dev/spidevN.0`. The exit status is 0 only when the chip mode is STDBY_RC (2) and the sync word is `0x1424`. Those are the SX126x values immediately after reset.
+Three programs in `tests/sx1262` do the same check. Each resets the chip on GP20, then reads `GetStatus` and the sync word from `/dev/spidevN.0`. The exit status is 0 only when the chip mode is STDBY_RC (2) and the sync word is `0x1424`. Those are the SX126x values immediately after reset.
 
-The test is built by the same `cmake --build build`. Run it as a user in the `gpio` group (see above):
+| Program | How it talks to spidev |
+|---|---|
+| `build/sx1262_status` | C, `SPI_IOC_MESSAGE` |
+| `tests/sx1262/sx1262_status.py` | Python, the same ioctls |
+| `build/sx1262-rust/release/sx1262_status` | Rust `spidev` crate |
+
+The C and Rust tests are built by `cmake --build build`. Run them as a user in the `gpio` group (see above):
 
 ```sh
 ./build/sx1262_status
+python3 tests/sx1262/sx1262_status.py
+./build/sx1262-rust/release/sx1262_status
 ```
 
 A successful run ends with `SX1262 present` and looks like this:

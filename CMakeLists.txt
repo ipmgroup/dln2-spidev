@@ -30,6 +30,24 @@ add_custom_target(dln2-spidev ALL
 add_executable(sx1262_status tests/sx1262/sx1262_status.c)
 target_compile_options(sx1262_status PRIVATE -Wall -O2)
 
+find_program(CARGO cargo)
+if(CARGO)
+    set(SX1262_RUST_LOCKED "")
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/sx1262/rust/Cargo.lock")
+        set(SX1262_RUST_LOCKED "--locked")
+    endif()
+    add_custom_target(sx1262_status_rs ALL
+        COMMAND ${CMAKE_COMMAND} -E env
+                "CARGO_TARGET_DIR=${CMAKE_CURRENT_BINARY_DIR}/sx1262-rust"
+                ${CARGO} build --release ${SX1262_RUST_LOCKED}
+                --manifest-path "${CMAKE_CURRENT_SOURCE_DIR}/tests/sx1262/rust/Cargo.toml"
+        COMMENT "Building sx1262_status (Rust)"
+        VERBATIM
+    )
+else()
+    message(STATUS "cargo not found; skipping the Rust SX1262 test")
+endif()
+
 install(CODE "
     execute_process(
         COMMAND ${CMAKE_MAKE_PROGRAM} -C \"${KERNEL_DIR}\"

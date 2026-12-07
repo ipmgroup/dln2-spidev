@@ -1,0 +1,14 @@
+[package]
+name = "sx1262_status"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Check an HT-RA62 (SX1262) through /dev/spidev"
+
+[[bin]]
+name = "sx1262_status"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+spidev = "0.6"
