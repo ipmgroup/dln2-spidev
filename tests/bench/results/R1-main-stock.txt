@@ -1,0 +1,7 @@
+row R1-main-stock fw=main driver=dln2-spi
+/dev/dln2/spidev-E461184767383321  requested 5681818 Hz, device max 5681818 Hz
+reg1  MESSAGE(1) 6 B               avg   111.7 us  p50   107.0  p99   173.8  max   514.9  errors 0/300
+reg2  MESSAGE(2) 4 B + 14 B        avg   222.1 us  p50   219.8  p99   278.2  max   279.4  errors 0/300
+lenN  MESSAGE(1) 1..256 B          failed 10/256, over 20 ms 8, lengths: 52 53 116 117 180 181 244 245 255 256
+1MHz reg1  MESSAGE(1) 6 B               avg   153.5 us  p50   148.6  p99   209.8  max   495.5  errors 0/300
+1MHz reg2  MESSAGE(2) 4 B + 14 B        avg   356.2 us  p50   351.3  p99   418.1  max   423.9  errors 0/300

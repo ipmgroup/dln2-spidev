@@ -1,0 +1,7 @@
+row R2-batchfw-stock fw=batch driver=dln2-spi
+/dev/dln2/spidev-E461184767383321  requested 5681818 Hz, device max 5681818 Hz
+reg1  MESSAGE(1) 6 B               avg   107.9 us  p50   104.3  p99   161.3  max   514.6  errors 0/300
+reg2  MESSAGE(2) 4 B + 14 B        avg   227.9 us  p50   224.5  p99   279.5  max   287.5  errors 0/300
+lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0
+1MHz reg1  MESSAGE(1) 6 B               avg   160.0 us  p50   153.6  p99   219.4  max   575.6  errors 0/300
+1MHz reg2  MESSAGE(2) 4 B + 14 B        avg   361.5 us  p50   354.7  p99   422.0  max   423.2  errors 0/300

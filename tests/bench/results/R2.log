@@ -1,0 +1,12 @@
+** Verified OK **
+row R2-batchfw-stock fw=batch driver=dln2-spi
+/dev/dln2/spidev-E461184767383321  requested 5681818 Hz, device max 5681818 Hz
+reg1  MESSAGE(1) 6 B               avg   107.9 us  p50   104.3  p99   161.3  max   514.6  errors 0/300
+reg2  MESSAGE(2) 4 B + 14 B        avg   227.9 us  p50   224.5  p99   279.5  max   287.5  errors 0/300
+lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0
+1MHz reg1  MESSAGE(1) 6 B               avg   160.0 us  p50   153.6  p99   219.4  max   575.6  errors 0/300
+1MHz reg2  MESSAGE(2) 4 B + 14 B        avg   361.5 us  p50   354.7  p99   422.0  max   423.2  errors 0/300
+{"run": "R2-batchfw-stock-19-cold", "mode": 19, "start": "cold", "txbin": "mlrs-tx-fixed", "connect_s": 3.0, "tx": {"n": 45, "lq_avg": 100.0, "lq_min": 100, "search_s": 0, "drops": 0, "rssi": [-48, -45]}, "rx": {"n": 45, "lq_avg": 100.0, "lq_min": 100, "search_s": 0, "drops": 0, "rssi": [-48, -45]}}
+{"run": "R2-batchfw-stock-31-cold", "mode": 31, "start": "cold", "txbin": "mlrs-tx-fixed", "connect_s": 2.0, "tx": {"n": 44, "lq_avg": 99.6, "lq_min": 96, "search_s": 0, "drops": 0, "rssi": [-49, -45]}, "rx": {"n": 45, "lq_avg": 99.7, "lq_min": 96, "search_s": 0, "drops": 0, "rssi": [-49, -44]}}
+{"run": "R2-batchfw-stock-31-switch", "mode": 31, "start": "switch", "txbin": "mlrs-tx-fixed", "switch_reply": true, "connect_s": 1.0, "tx": {"n": 44, "lq_avg": 99.5, "lq_min": 87, "search_s": 0, "drops": 0, "rssi": [-47, -45]}, "rx": {"n": 45, "lq_avg": 99.8, "lq_min": 96, "search_s": 0, "drops": 0, "rssi": [-47, -45]}}
+{"run": "R2-batchfw-stock-31-switch-head", "mode": 31, "start": "switch", "txbin": "mlrs-tx-head", "switch_reply": true, "connect_s": null, "tx": {"n": 59, "lq_avg": 0.0, "lq_min": 0, "search_s": 59, "drops": 0, "rssi": null}, "rx": {"n": 31, "lq_avg": 16.6, "lq_min": 16, "search_s": 0, "drops": 0, "rssi": [-48, -46]}, "kernel": {"bad_late": 1}}

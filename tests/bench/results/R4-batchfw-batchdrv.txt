@@ -1,0 +1,7 @@
+row R4-batchfw-batchdrv fw=batch driver=dln2-spix
+/dev/dln2/spidev-E461184767383321  requested 5681818 Hz, device max 5681818 Hz
+reg1  MESSAGE(1) 6 B               avg   114.4 us  p50   108.4  p99   180.9  max   534.9  errors 0/300
+reg2  MESSAGE(2) 4 B + 14 B        avg   145.8 us  p50   142.2  p99   214.1  max   218.9  errors 0/300
+lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0
+1MHz reg1  MESSAGE(1) 6 B               avg   166.9 us  p50   158.3  p99   221.3  max   541.7  errors 0/300
+1MHz reg2  MESSAGE(2) 4 B + 14 B        avg   286.5 us  p50   282.9  p99   342.5  max   342.8  errors 0/300

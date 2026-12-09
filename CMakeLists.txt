@@ -28,6 +28,10 @@ add_custom_target(dln2-spidev ALL
 )
 
 add_executable(sx1262_status tests/sx1262/sx1262_status.c)
+add_executable(spi_bench tests/bench/spi_bench.c)
+target_compile_options(spi_bench PRIVATE -Wall -O2)
+add_executable(i2c_bench tests/bench/i2c_bench.c)
+target_compile_options(i2c_bench PRIVATE -Wall -O2)
 target_compile_options(sx1262_status PRIVATE -Wall -O2)
 
 find_program(CARGO cargo)

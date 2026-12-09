@@ -11,3 +11,8 @@ __pycache__/
 Module.symvers
 modules.order
 .tmp_versions/
+# bench artifacts built or flashed locally, see tests/bench/RESULTS.md
+tests/bench/fw/
+tests/bench/mlrs-tx-*
+tests/bench/eeprom/*-wio.bin
+tests/bench/results/runs-dev.jsonl
