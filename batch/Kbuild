@@ -1,0 +1,1 @@
+obj-m := spi-dln2x.o i2c-dln2x.o

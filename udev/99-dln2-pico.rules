@@ -1,14 +1,18 @@
 # Pico USB I/O board, OpenMoko id 1d50:6170. The in-tree dln2 driver only
-# matches Diolan a257:2013, so register this id and load the SPI stack.
-# dln2-spidev.conf pulls dln2-spidev in after spi-dln2.
+# matches Diolan a257:2013, so register this id and load the SPI/I2C stack.
+# spi-dln2x / i2c-dln2x (batch/) replace the in-tree spi-dln2 / i2c-dln2;
+# dln2-spidev.conf blacklists those and pulls dln2-spidev in after spi-dln2x.
+# i2c-dev gives the bus a /dev/i2c-N node.
 
 ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="1d50", ATTR{idProduct}=="6170", \
-    RUN+="/bin/sh -c 'modprobe -q dln2; echo 1d50 6170 > /sys/bus/usb/drivers/dln2/new_id 2>/dev/null || true; modprobe -q spi-dln2; modprobe -q gpio-dln2'"
+    RUN+="/bin/sh -c 'modprobe -q dln2; echo 1d50 6170 > /sys/bus/usb/drivers/dln2/new_id 2>/dev/null || true; modprobe -q spi-dln2x; modprobe -q i2c-dln2x; modprobe -q gpio-dln2; modprobe -q i2c-dev'"
 
 # plugdev exists on Debian/Ubuntu and desktop users are members by default.
-# The links name each node by the board's USB serial number, because spidevN
-# and gpiochipN depend on the plug-in order.
+# The links name each node by the board's USB serial number, because spidevN,
+# gpiochipN and i2c-N depend on the plug-in order.
 SUBSYSTEM=="spidev", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6170", GROUP="plugdev", MODE="0660", \
     SYMLINK+="dln2/spidev-$attr{serial}"
 SUBSYSTEM=="gpio", KERNEL=="gpiochip*", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6170", GROUP="plugdev", MODE="0660", \
     SYMLINK+="dln2/gpiochip-$attr{serial}"
+SUBSYSTEM=="i2c-dev", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6170", GROUP="plugdev", MODE="0660", \
+    SYMLINK+="dln2/i2c-$attr{serial}"
