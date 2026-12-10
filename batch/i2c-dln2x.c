@@ -176,7 +176,11 @@ static int dln2_i2c_xfer_batch(struct dln2_i2c *dln2, struct i2c_msg *msgs,
 	if (num < 1 || num > 255)
 		return -EOPNOTSUPP;
 	for (i = 0; i < num; i++) {
-		if (msgs[i].flags & ~I2C_M_RD)
+		/*
+		 * I2C_M_DMA_SAFE is set by i2c-dev on every message and only
+		 * describes the buffer, so it does not stop batching.
+		 */
+		if (msgs[i].flags & ~(I2C_M_RD | I2C_M_DMA_SAFE))
 			return -EOPNOTSUPP;
 		tx_len += sizeof(struct dln2_i2c_msg_hdr);
 		if (msgs[i].flags & I2C_M_RD)
