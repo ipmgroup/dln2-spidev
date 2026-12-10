@@ -1,0 +1,9 @@
+row S3-stm32u5-hs-16mhz fw=usb-bridge(spi src pclk2/msik/hsi + bpass) driver=dln2-spix
+16MHz /dev/dln2/spidev-1B0026000250314241343920  requested 16000000 Hz, device max 16000000 Hz
+16MHz reg1  MESSAGE(1) 6 B               avg    66.8 us  p50    76.5  p99    91.2  max   112.3  errors 0/1000
+16MHz reg2  MESSAGE(2) 4 B + 14 B        avg    75.5 us  p50    79.2  p99    89.4  max   112.8  errors 0/1000
+16MHz lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0
+12MHz /dev/dln2/spidev-1B0026000250314241343920  requested 12000000 Hz, device max 12000000 Hz
+12MHz reg1  MESSAGE(1) 6 B               avg    65.5 us  p50    75.3  p99    88.9  max   233.5  errors 0/1000
+12MHz reg2  MESSAGE(2) 4 B + 14 B        avg    79.9 us  p50    80.4  p99    89.1  max    94.2  errors 0/1000
+12MHz lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0

@@ -1,0 +1,13 @@
+row S2-stm32u5-hs-8mhz fw=usb-bridge(hsi16 spi clock, fifo) driver=dln2-spix
+8MHz /dev/dln2/spidev-1B0026000250314241343920  requested 8000000 Hz, device max 8000000 Hz
+8MHz reg1  MESSAGE(1) 6 B               avg    69.9 us  p50    76.2  p99    88.5  max    88.8  errors 0/300
+8MHz reg2  MESSAGE(2) 4 B + 14 B        avg    80.8 us  p50    80.6  p99    90.1  max   145.5  errors 0/300
+8MHz lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0
+5MHz /dev/dln2/spidev-1B0026000250314241343920  requested 5000000 Hz, device max 5000000 Hz
+5MHz reg1  MESSAGE(1) 6 B               avg    74.9 us  p50    78.5  p99    89.3  max   236.4  errors 0/300
+5MHz reg2  MESSAGE(2) 4 B + 14 B        avg    84.2 us  p50    84.1  p99   100.6  max   112.9  errors 0/300
+5MHz lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0
+1MHz /dev/dln2/spidev-1B0026000250314241343920  requested 1000000 Hz, device max 1000000 Hz
+1MHz reg1  MESSAGE(1) 6 B               avg   108.2 us  p50   107.0  p99   127.8  max   287.7  errors 0/300
+1MHz reg2  MESSAGE(2) 4 B + 14 B        avg   213.0 us  p50   211.7  p99   230.6  max   242.0  errors 0/300
+1MHz lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0

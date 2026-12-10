@@ -28,8 +28,13 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 EEP = os.path.join(HERE, "eeprom")
 MLRS = os.path.expanduser("~/src/mLRS/tools/linux")
-TX_SPI = "/dev/dln2/spidev-E461184767383321"
-TX_EEP = os.path.expanduser("~/.config/mlrs/tx-E461184767383321.bin")
+# Adapter under test: TX_SERIAL selects the board, TX_LINES its RST/BUSY/DIO1 lines.
+# Pico: E461184767383321, lines 20 21 22. STM32U5 bridge: 1B0026000250314241343920, 16 3 5.
+TX_SERIAL = os.environ.get("TX_SERIAL", "E461184767383321")
+TX_LINES = os.environ.get("TX_LINES", "20 21 22").split()
+TX_SPI = f"/dev/dln2/spidev-{TX_SERIAL}"
+TX_HZ = os.environ.get("TX_HZ", "5681818")
+TX_EEP = os.path.expanduser(f"~/.config/mlrs/tx-{TX_SERIAL}.bin")
 PI = "fsg3"
 RX_EEP = ".config/mlrs/rx-_dev_spidev0.0.bin"
 RX_CMD = ("cd ~/mLRS/tools/linux && exec ./build/mlrs-rx --spidev /dev/spidev0.0 "
@@ -65,7 +70,8 @@ def start_rx():
 
 def start_tx(binary):
     log = open(TX_LOG, "w")
-    return subprocess.Popen([binary, "--spidev", TX_SPI],
+    return subprocess.Popen([binary, "--spidev", TX_SPI, "--rst", TX_LINES[0],
+                             "--busy", TX_LINES[1], "--dio", TX_LINES[2], "--hz", TX_HZ],
                             cwd=MLRS, stdout=log, stderr=subprocess.STDOUT,
                             stdin=subprocess.DEVNULL, start_new_session=True)
 

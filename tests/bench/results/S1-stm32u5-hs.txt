@@ -1,0 +1,11 @@
+row S1-stm32u5-hs fw=usb-bridge driver=dln2-spix
+/dev/dln2/spidev-1B0026000250314241343920  requested 5000000 Hz, device max 5000000 Hz
+reg1  MESSAGE(1) 6 B               avg    79.6 us  p50    80.4  p99    89.1  max   315.9  errors 0/300
+reg2  MESSAGE(2) 4 B + 14 B        avg    98.0 us  p50    97.1  p99   113.0  max   117.0  errors 0/300
+lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0
+1MHz reg1  MESSAGE(1) 6 B               avg   167.1 us  p50   165.5  p99   182.9  max   306.3  errors 0/300
+1MHz reg2  MESSAGE(2) 4 B + 14 B        avg   385.5 us  p50   385.2  p99   402.3  max   408.2  errors 0/300
+1MHz lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0
+10MHz reg1  MESSAGE(1) 6 B               avg    70.4 us  p50    76.5  p99    89.4  max   235.6  errors 0/300
+10MHz reg2  MESSAGE(2) 4 B + 14 B        avg    80.7 us  p50    80.6  p99    89.3  max    89.3  errors 0/300
+10MHz lenN  MESSAGE(1) 1..256 B          failed 0/256, over 20 ms 0
